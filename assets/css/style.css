@@ -1,0 +1,892 @@
+/* พื้นหลังวิดิโอ */
+
+/* วิดีโอพื้นหลังให้เต็มจอ */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* ปรับให้วิดีโอไม่เบี้ยว ไม่โดนยืด */
+    z-index: -1;
+}
+
+/* ใส่เงาทับวิดีโอให้ตัวหนังสืออ่านง่าย */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    /* ปรับเข้มหรืออ่อนได้ */
+    z-index: 0;
+}
+
+
+/* Responsive สำหรับมือถือ */
+@media (max-width: 768px) {
+    .lobby h1 {
+        font-size: 1.9rem;
+    }
+
+    .lobby p {
+        font-size: 1rem;
+        padding: 0 15px;
+    }
+
+    .contact-icons i {
+        font-size: 1.4rem;
+        margin: 0 8px;
+    }
+}
+
+/* สำหรับมือถือหน้าจอเล็กมาก */
+@media (max-width: 480px) {
+    .lobby {
+        padding-top: 90px;
+    }
+
+    .lobby h1 {
+        font-size: 1.6rem;
+    }
+
+    .lobby p {
+        font-size: 0.9rem;
+    }
+}
+
+/* **CSS นี้ควรอยู่ในส่วนบนๆ ของไฟล์ CSS ของคุณ เพื่อใช้กับทุก Section** */
+.s-title {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 50px;
+    /* ระยะห่างระหว่างหัวข้อกับเนื้อหา */
+    font-weight: 700;
+    text-align: center;
+    color: #fffefe;
+}
+
+.s-title::after {
+    content: '';
+    width: 60px;
+    /* ความยาวของเส้นใต้ */
+    height: 4px;
+    /* ความหนาของเส้นใต้ */
+    background: #007bff;
+    /* สีของเส้นใต้ (หรือสีที่คุณต้องการ) */
+    position: absolute;
+    bottom: -10px;
+    /* ตำแหน่งเส้นใต้จากด้านล่าง */
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+/* ---------------------------------- */
+/* About Section: ปรับการจัดวาง s-title ในคอลัมน์ */
+/* ---------------------------------- */
+
+.a-text .s-title {
+    /* ลบล้างค่าที่กำหนดไว้เดิม */
+    text-align: left;
+    /* **ปรับให้ชิดซ้ายตามตำแหน่งในคอลัมน์** */
+    margin-left: 0;
+}
+
+.a-text .s-title::after {
+    /* ย้ายเส้นใต้ไปชิดซ้าย ตามหัวข้อ */
+    left: 0;
+    transform: translateX(0);
+}
+
+
+/* Responsive: ปรับกลับมาจัดกลางบนมือถือ */
+@media (max-width: 768px) {
+    .a-text .s-title {
+        text-align: center;
+    }
+
+    .a-text .s-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.about {
+    background: #000;
+    color: #fff;
+    /* **ปรับปรุง: ขยาย Section ให้ใหญ่ขึ้น** */
+    padding: 350px 150px;
+    overflow-x: hidden;
+}
+
+.about-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* คอลัมน์รูปภาพ (ซ้าย) */
+.a-img {
+    flex: 1;
+    max-width: 350px;
+    animation: slide-in-left 1s ease-out forwards;
+}
+
+.a-img img {
+    width: 100%;
+    border-radius: 15px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 20px rgba(0, 123, 255, 0.15);
+}
+
+/* คอลัมน์ข้อความ (ขวา) */
+.a-text {
+    flex: 1.5;
+    animation: slide-in-right 1s ease-out forwards;
+}
+
+.a-text .s-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.a-text p {
+    font-size: 16px;
+    color: #ddd;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    /* **ปรับปรุง: จัดเรียงข้อความให้เท่ากัน (Justify)** */
+    text-align: justify;
+}
+
+/* กล่องข้อมูลโรงเรียน (Glassmorphism) */
+.a-info-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    padding: 15px 20px;
+    border-radius: 10px;
+    /* **ขอบสี่เหลี่ยม (10px)** */
+    margin-bottom: 30px;
+    font-size: 16px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.a-info-box span {
+    font-weight: 700;
+    color: #00BFFF;
+    margin-right: 10px;
+}
+
+/* **ปรับปรุง: ปุ่ม (Button) ให้เป็นสี่เหลี่ยมโปร่งใส** */
+.btn {
+    display: inline-block;
+    /* ดีไซน์แบบ Glassmorphism */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #00BFFF;
+    /* สีข้อความเหมือนในกล่อง */
+
+    padding: 12px 30px;
+    border-radius: 10px;
+    /* **ขอบสี่เหลี่ยม (10px)** */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    /* ลบเงาแบบเดิมออก */
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    /* สว่างขึ้นเมื่อ hover */
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.2);
+    /* เพิ่มเงาเรืองแสง */
+}
+
+/* ---------------------------------- */
+/* Keyframes (หากยังไม่มี) */
+/* ---------------------------------- */
+@keyframes slide-in-left {
+    0% {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slide-in-right {
+    0% {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ---------------------------------- */
+/* Responsive (Mobile) */
+/* ---------------------------------- */
+@media (max-width: 768px) {
+    .about-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .a-img {
+        order: 1;
+        margin-bottom: 30px;
+        max-width: 280px;
+    }
+
+    .a-text {
+        order: 2;
+    }
+
+    .a-text .s-title {
+        text-align: center;
+    }
+
+    .a-info-box {
+        display: block;
+    }
+}
+
+
+/* ไอคอนเเอปหน้าเว็บ */
+
+.contact-icons {
+    display: flex;
+    gap: 25px;
+}
+
+/* สไตล์แต่ละไอคอน */
+.contact-icons a {
+    text-decoration: none;
+    color: #fffefe;
+    font-size: 45px;
+    transition: 0.4s;
+    font-size: 25px;
+}
+
+/* เอฟเฟกต์เรืองแสงตอน hover */
+.contact-icons a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 15px #00aaff, 0 0 25px #00aaff;
+    transform: scale(1.2);
+}
+
+
+/* css section หน้าโปรเจ็ก + สกิว + ท้ายเว็บ footer */
+
+/* Section Title */
+.section-title {
+    text-align: center;
+    color: white;
+    font-size: 2.4rem;
+    margin-bottom: 25px;
+    text-shadow: 0 0 12px #ffffff;
+}
+
+/* หน้า skill */
+
+/* skill */
+
+/* Custom Animations */
+@keyframes slide-in {
+    0% {
+        opacity: 0;
+        transform: translateX(-100px);
+        /* เริ่มต้นจากด้านซ้าย */
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes wave-move {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+        /* ขยับขึ้น 5px */
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Technology Section */
+.skills-section {
+    background: #000;
+    padding: 70px 0;
+    text-align: center;
+}
+
+/* Heading for Technology Section */
+.skills-section h2 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 50px;
+    position: relative;
+    display: inline-block;
+}
+
+.skills-section h2::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background: var(--accent-color, #007bff);
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.skill-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    height: 130px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    transition: all 0.4s ease-in-out;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    /* **NEW: Slide-In Animation** */
+    animation: slide-in 0.8s ease-out forwards;
+
+    /* **NEW: Wave Animation (Continuous subtle movement)** */
+    animation: slide-in 0.8s ease-out forwards, wave-move 4s ease-in-out infinite alternate;
+
+    /* ปรับ delay สำหรับแต่ละการ์ดเพื่อสร้างเอฟเฟกต์ไล่ระดับ */
+}
+
+/* **NEW: Delay for Slide-In Animation** */
+.skill-card:nth-child(1) {
+    animation-delay: 0s, 0s;
+}
+
+.skill-card:nth-child(2) {
+    animation-delay: 0.1s, 0.1s;
+}
+
+.skill-card:nth-child(3) {
+    animation-delay: 0.2s, 0.2s;
+}
+
+.skill-card:nth-child(4) {
+    animation-delay: 0.3s, 0.3s;
+}
+
+.skill-card:nth-child(5) {
+    animation-delay: 0.4s, 0.4s;
+}
+
+.skill-card:nth-child(6) {
+    animation-delay: 0.5s, 0.5s;
+}
+
+.skill-card:nth-child(7) {
+    animation-delay: 0.6s, 0.6s;
+}
+
+/* **Hover Animation** */
+.skill-card:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: white;
+    transform: translateY(-12px) scale(1.08);
+    /* เพิ่มการยกสูงขึ้นเมื่อ Hover */
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3), 0 0 15px rgba(255, 255, 255, 0.7);
+    color: #e0f7fa;
+    /* หยุด wave-move เมื่อ hover */
+    animation-play-state: paused;
+}
+
+/* Icon Styling */
+.skill-card .skill-icon {
+    width: 60px;
+    height: 60px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Styling for Skill Names */
+.skill-card .skill-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: white;
+    transition: color 0.4s ease-in-out;
+    z-index: 2;
+}
+
+.skill-card:hover .skill-name {
+    color: #000;
+}
+
+/* **Specific Icons (ตามรายการที่คุณเลือก)** */
+.skill-card.javascript .skill-icon {
+    background-image: url('https://img.icons8.com/color/60/000000/javascript--v1.png');
+}
+
+.skill-card.python .skill-icon {
+    background-image: url('https://img.icons8.com/color/60/000000/python--v1.png');
+}
+
+.skill-card.css .skill-icon {
+    background-image: url('https://img.icons8.com/color/60/000000/css3.png');
+}
+
+.skill-card.nodejs .skill-icon {
+    background-image: url('https://img.icons8.com/color/60/000000/nodejs.png');
+}
+
+.skill-card.react .skill-icon {
+    background-image: url('https://img.icons8.com/officel/60/000000/react.png');
+}
+
+.skill-card.github .skill-icon {
+    background-image: url('https://img.icons8.com/sf-regular-filled/60/FFFFFF/github.png');
+    /* เปลี่ยนเป็นสีขาวเพื่อให้เข้ากับพื้นหลังมืด */
+}
+
+.skill-card.java .skill-icon {
+    background-image: url('https://img.icons8.com/color/60/000000/java-coffee-cup-logo.png');
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .skills-container {
+        gap: 15px;
+    }
+
+    .skill-card {
+        width: 110px;
+        height: 110px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .skill-card {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+
+/* โปรเจ็ก */
+
+/* ---------------------------------- */
+/* Projects Section */
+/* ---------------------------------- */
+
+.projects {
+    padding: 70px 20px;
+    background-color: #000;
+    /* **พื้นหลังสีดำ** */
+    text-align: center;
+    color: #fff;
+}
+
+/* **s-title (Section Title) ปรับระยะห่าง** */
+.projects .s-title {
+    font-size: 32px;
+    margin-bottom: 50px;
+    /* **เพิ่มระยะห่างระหว่างหัวข้อและการ์ด** */
+    color: #fff;
+}
+
+/* **p-grid (Projects Grid) 3 ใบต่อแถว** */
+.p-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* **3 การ์ดต่อแถว** */
+    gap: 30px;
+    max-width: 1200px;
+    /* จำกัดความกว้างสูงสุด */
+    margin: 0 auto;
+    /* จัดกลาง */
+}
+
+/* **p-card (Project Card) การ์ดโปรเจกต์** */
+.p-card {
+    /* **การ์ดสีขาวโปร่งใส (Glassmorphism)** */
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    /* จัดข้อความในการ์ดชิดซ้าย */
+}
+
+/* **อนิเมชั่นเมื่อ Hover** */
+.p-card:hover {
+    transform: translateY(-8px);
+    /* ขยับขึ้นเล็กน้อย */
+    background-color: rgba(255, 255, 255, 0.1);
+    /* สว่างขึ้นเล็กน้อย */
+    box-shadow: 0 10px 25px rgba(0, 255, 255, 0.1);
+    /* **เพิ่มเงาเรืองแสงสีฟ้า** */
+}
+
+/* **p-img (Project Image) รูปภาพ** */
+.p-img {
+    width: 100%;
+    padding-top: 56.25%;
+    /* **อัตราส่วน 16:9 (ขนาดไม่ใหญ่เกินไป)** */
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    /* เส้นแบ่ง */
+}
+
+/* p-content (ส่วนเนื้อหาในการ์ด) */
+.p-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    /* ทำให้เนื้อหายืดเต็มความสูงที่เหลือ */
+}
+
+/* p-title (ชื่อโปรเจกต์) */
+.p-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+/* p-desc (คำอธิบายโปรเจกต์) */
+.p-desc {
+    font-size: 14px;
+    color: #ddd;
+    line-height: 1.6;
+    flex-grow: 1;
+    /* ดันให้ Tech Tags อยู่ด้านล่างสุด */
+    margin-bottom: 15px;
+}
+
+/* **p-techs (กล่องรวมภาษา/เทคโนโลยี)** */
+.p-techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    /* ทำให้กล่องนี้อยู่ล่างสุดเสมอ */
+}
+
+/* **p-tag (แท็กภาษา)** */
+.p-tag {
+    padding: 4px 10px;
+    background-color: rgba(0, 123, 255, 0.2);
+    /* พื้นหลังสีฟ้าโปร่งใส */
+    border: 1px solid #007BFF;
+    color: #00BFFF;
+    /* ข้อความสีฟ้าสว่าง */
+    font-size: 12px;
+    border-radius: 20px;
+    /* ทรงแคปซูล */
+    font-weight: 500;
+}
+
+/* ---------------------------------- */
+/* Responsive (ปรับตามขนาดหน้าจอ) */
+/* ---------------------------------- */
+
+/* Tablet: 2 ใบต่อแถว */
+@media (max-width: 1024px) {
+    .p-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile: 1 ใบต่อแถว */
+@media (max-width: 768px) {
+    .projects {
+        padding: 50px 15px;
+        /* ลด padding ด้านข้างบนมือถือ */
+    }
+
+    .p-grid {
+        grid-template-columns: 1fr;
+        /* **1 การ์ดเต็มจอ** */
+        gap: 20px;
+    }
+
+    .projects .s-title {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+
+    .p-title {
+        font-size: 18px;
+    }
+}
+
+/* ---------------------------------------------------- */
+/* Footer styling */
+.foot {
+    background-color: #000;
+    /* Black background */
+    color: #fff;
+    /* White text */
+    padding: 40px 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.foot .s-title {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.foot .foot-txt {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.foot .ty-msg {
+    background-color: #111;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.foot .ty-msg p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.foot .c-info {
+    margin-bottom: 20px;
+}
+
+.foot .c-info p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.foot .c-info i {
+    margin-right: 8px;
+    color: #ffcc00;
+}
+
+.foot .c-icns {
+    overflow: hidden;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.foot .icon-marquee {
+    display: flex;
+    animation: scroll-left 15s linear infinite;
+}
+
+.foot .icon-marquee a {
+    color: #fff;
+    font-size: 28px;
+    margin: 0 15px;
+    transition: transform 0.3s;
+}
+
+.foot .icon-marquee a:hover {
+    transform: scale(1.2);
+    color: #ffcc00;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(100%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.foot .copy {
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 20px;
+}
+
+/* Responsive for mobile */
+@media (max-width: 768px) {
+    .foot .s-title {
+        font-size: 24px;
+    }
+
+    .foot .foot-txt,
+    .foot .ty-msg p,
+    .foot .c-info p {
+        font-size: 14px;
+    }
+
+    .foot .icon-marquee a {
+        font-size: 24px;
+        margin: 0 10px;
+    }
+}
+.p-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.p-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.projects {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.p-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.p-card {
+  display: block;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.p-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.p-img {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+}
+
+.p-content {
+  padding: 20px;
+}
+
+.p-title {
+  font-size: 1.3em;
+  margin-bottom: 8px;
+}
+
+.p-desc {
+  font-size: 0.95em;
+  opacity: 0.9;
+  margin-bottom: 15px;
+}
+
+.p-techs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.p-tag {
+  background: #0078ff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8em;
+}
+
+/* --- Footer --- */
+.foot {
+  background: #0b0b0b;
+  color: #ccc;
+  text-align: center;
+  padding: 40px 15px;
+  border-top: 2px solid #0078ff;
+}
+
+.foot a {
+  color: #00aaff;
+  text-decoration: none;
+}
+
+.c-icns {
+  margin: 20px 0;
+}
+
+.icon-marquee a {
+  margin: 0 10px;
+  font-size: 1.5em;
+  transition: color 0.3s;
+}
+
+.icon-marquee a:hover {
+  color: #00c6ff;
+}
+
+.copy {
+  margin-top: 20px;
+  font-size: 0.9em;
+  opacity: 0.7;
+}
+
