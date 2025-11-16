@@ -114,11 +114,14 @@
     }
 }
 
+/* =================== */
+/* ABOUT SECTION */
+/* =================== */
 .about {
     background: #000;
     color: #fff;
-    /* **ปรับปรุง: ขยาย Section ให้ใหญ่ขึ้น** */
-    padding: 350px 150px;
+    padding: 150px 50px;
+    /* ลดจาก 350px 150px ให้เหมาะกับมือถือ */
     overflow-x: hidden;
 }
 
@@ -129,6 +132,8 @@
     gap: 50px;
     max-width: 1100px;
     margin: 0 auto;
+    flex-wrap: wrap;
+    /* เพิ่มให้คอลัมน์ wrap บนมือถือ */
 }
 
 /* คอลัมน์รูปภาพ (ซ้าย) */
@@ -162,18 +167,16 @@
     color: #ddd;
     line-height: 1.7;
     margin-bottom: 25px;
-    /* **ปรับปรุง: จัดเรียงข้อความให้เท่ากัน (Justify)** */
     text-align: justify;
 }
 
-/* กล่องข้อมูลโรงเรียน (Glassmorphism) */
+/* กล่องข้อมูล (Glassmorphism) */
 .a-info-box {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(8px);
     padding: 15px 20px;
     border-radius: 10px;
-    /* **ขอบสี่เหลี่ยม (10px)** */
     margin-bottom: 30px;
     font-size: 16px;
     font-weight: 500;
@@ -186,32 +189,81 @@
     margin-right: 10px;
 }
 
-/* **ปรับปรุง: ปุ่ม (Button) ให้เป็นสี่เหลี่ยมโปร่งใส** */
+/* ปุ่ม (Glassmorphism) */
 .btn {
     display: inline-block;
-    /* ดีไซน์แบบ Glassmorphism */
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: #00BFFF;
-    /* สีข้อความเหมือนในกล่อง */
-
     padding: 12px 30px;
     border-radius: 10px;
-    /* **ขอบสี่เหลี่ยม (10px)** */
     text-decoration: none;
     font-weight: 600;
     font-size: 15px;
     transition: all 0.3s ease;
-    /* ลบเงาแบบเดิมออก */
 }
 
-.btn:hover {
-    background: rgba(255, 255, 255, 0.15);
-    /* สว่างขึ้นเมื่อ hover */
-    color: #fff;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.2);
-    /* เพิ่มเงาเรืองแสง */
+/* =================== */
+/* RESPONSIVE MOBILE */
+/* =================== */
+@media (max-width: 768px) {
+    .about {
+        padding: 100px 30px;
+    }
+
+    .about-grid {
+        flex-direction: column;
+        /* จัดรูปและข้อความเป็นคอลัมน์ */
+        gap: 30px;
+    }
+
+    .a-text .s-title {
+        text-align: center;
+        font-size: 28px;
+    }
+
+    .a-text p {
+        font-size: 15px;
+        text-align: center;
+        /* จัดข้อความกลาง */
+    }
+
+    .a-info-box {
+        display: block;
+        font-size: 14px;
+    }
+
+    .btn {
+        padding: 10px 25px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about {
+        padding: 80px 20px;
+    }
+
+    .a-img {
+        max-width: 250px;
+    }
+
+    .a-text .s-title {
+        font-size: 24px;
+    }
+
+    .a-text p {
+        font-size: 14px;
+    }
+
+    .a-info-box {
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 8px 20px;
+        font-size: 13px;
+    }
 }
 
 /* ---------------------------------- */
@@ -782,111 +834,112 @@
         margin: 0 10px;
     }
 }
+
 .p-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  border-radius: 16px;
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .p-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
+
 .projects {
-  padding: 60px 0;
-  text-align: center;
+    padding: 60px 0;
+    text-align: center;
 }
 
 .p-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
 }
 
 .p-card {
-  display: block;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  overflow: hidden;
-  text-decoration: none;
-  color: #fff;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .p-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
 .p-img {
-  height: 180px;
-  background-size: cover;
-  background-position: center;
+    height: 180px;
+    background-size: cover;
+    background-position: center;
 }
 
 .p-content {
-  padding: 20px;
+    padding: 20px;
 }
 
 .p-title {
-  font-size: 1.3em;
-  margin-bottom: 8px;
+    font-size: 1.3em;
+    margin-bottom: 8px;
 }
 
 .p-desc {
-  font-size: 0.95em;
-  opacity: 0.9;
-  margin-bottom: 15px;
+    font-size: 0.95em;
+    opacity: 0.9;
+    margin-bottom: 15px;
 }
 
 .p-techs {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
 .p-tag {
-  background: #0078ff;
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 0.8em;
+    background: #0078ff;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
 }
 
 /* --- Footer --- */
 .foot {
-  background: #0b0b0b;
-  color: #ccc;
-  text-align: center;
-  padding: 40px 15px;
-  border-top: 2px solid #0078ff;
+    background: #0b0b0b;
+    color: #ccc;
+    text-align: center;
+    padding: 40px 15px;
+    border-top: 2px solid #0078ff;
 }
 
 .foot a {
-  color: #00aaff;
-  text-decoration: none;
+    color: #00aaff;
+    text-decoration: none;
 }
 
 .c-icns {
-  margin: 20px 0;
+    margin: 20px 0;
 }
 
 .icon-marquee a {
-  margin: 0 10px;
-  font-size: 1.5em;
-  transition: color 0.3s;
+    margin: 0 10px;
+    font-size: 1.5em;
+    transition: color 0.3s;
 }
 
 .icon-marquee a:hover {
-  color: #00c6ff;
+    color: #00c6ff;
 }
 
 .copy {
-  margin-top: 20px;
-  font-size: 0.9em;
-  opacity: 0.7;
+    margin-top: 20px;
+    font-size: 0.9em;
+    opacity: 0.7;
 }
-
